@@ -62,7 +62,7 @@ JSON-LD scripts carry the request's CSP nonce (`src/features/site/structured-dat
 
 ## Icons
 
-`src/app/favicon.ico`, `src/app/icon.svg`, `src/app/apple-icon.png`: the black palanca on `#EBEBEB`, as on the iOS app icon (`icon.svg` is traced from `Invest.AO/app-icon.icon`).
+`src/app/favicon.ico`, `src/app/icon.svg`, `src/app/apple-icon.png`: the black palanca on `#EBEBEB`, as on the iOS app icon (`icon.svg` is traced from `Invest.AO/app-icon.icon`). `icon.svg` turns white on `#171717` under `prefers-color-scheme: dark`.
 
 ## Performance budgets
 
