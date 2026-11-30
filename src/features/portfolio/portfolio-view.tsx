@@ -89,7 +89,7 @@ export function PortfolioView({
           ) : null}
           <CsvTransfer model={model} />
           {dashboard ? (
-            <ButtonLink kind="secondary" size="compact" icon="calculator" href="/simulador">
+            <ButtonLink kind="secondary" size="compact" icon="sliders" href="/simulador">
               {t("common.simulateInvestment")}
             </ButtonLink>
           ) : null}
@@ -130,7 +130,7 @@ function EmptyPortfolio({ onRecord }: { onRecord: () => void }) {
         <Button icon="add" className="w-full" onClick={onRecord} data-testid="record-purchase">
           {t("common.recordPurchase")}
         </Button>
-        <ButtonLink kind="secondary" icon="calculator" className="w-full" href="/simulador">
+        <ButtonLink kind="secondary" icon="sliders" className="w-full" href="/simulador">
           {t("common.simulateInvestment")}
         </ButtonLink>
         <p className="text-caption text-secondary-text">{t("portfolio.emptyState.manualEntryNotice")}</p>

@@ -9,7 +9,7 @@ import { cn } from "@/ui/cn";
 import { INDICATOR_FILL, INDICATOR_IDLE, TOP_BAR_FLOAT } from "@/ui/components/button-styles";
 import { iconButtonClass } from "@/ui/components/buttons";
 import { TopBar } from "@/ui/components/top-bar";
-import { Icon, type IconName } from "@/ui/icons/icon";
+import { Icon, type IconName, selectedIcon } from "@/ui/icons/icon";
 import { useSlidingIndicator } from "@/ui/motion/use-sliding-indicator";
 
 import { isCurrentTab, SEARCH_TAB } from "./destinations";
@@ -38,7 +38,7 @@ export function ShellNav({ items, label }: { items: readonly Item[]; label: stri
                   current ? cn(INDICATOR_FILL, "text-accent before:inset-x-0.5 before:inset-y-1.5 before:bg-accent-soft") : cn(INDICATOR_IDLE, "text-secondary-text"),
                 )}
               >
-                <Icon name={item.icon} scale="l" className={cn("transition-colors", current && "text-accent")} />
+                <Icon name={current ? selectedIcon(item.icon) : item.icon} scale="l" className={cn("transition-colors", current && "text-accent")} />
                 <span className="max-w-full truncate">{item.label}</span>
               </Link>
             </li>
@@ -94,10 +94,10 @@ export function ShellTopBar({ tabs, navLabel, homeLabel, logo, initials, profile
       actions={
         <>
           <Link href="/atividade-invulgar" aria-current={current("/atividade-invulgar")} className={iconButtonClass("surface", cn(TOP_BAR_FLOAT, "aria-[current=page]:bg-accent-soft"))}>
-            <Icon name="chart" label={unusualLabel} scale="l" />
+            <Icon name="pulse" label={unusualLabel} scale="l" />
           </Link>
           <Link href="/atividade" aria-current={current("/atividade")} className={iconButtonClass("surface", cn(TOP_BAR_FLOAT, "aria-[current=page]:bg-accent-soft"))}>
-            <Icon name="notification" scale="l" />
+            <Icon name="alert" scale="l" />
             <span className="sr-only">{`${activityLabel}, ${hasUnread ? activityStates.new : activityStates.none}`}</span>
             {/* Always drawn, so a new unread item grows the dot in and reading it shrinks it away. */}
             <span
@@ -146,8 +146,8 @@ export function ShellSidebar({
   const list = useSlidingIndicator<HTMLUListElement>(pathname, { selector: "[aria-current]", memory: `sidebar:${navLabel}` });
   const items = [
     ...tabs.filter((tab) => tab.href !== SEARCH_TAB),
-    { href: "/atividade-invulgar", label: unusualLabel, icon: "chart" as const },
-    { href: "/atividade", label: activityLabel, icon: "notification" as const },
+    { href: "/atividade-invulgar", label: unusualLabel, icon: "pulse" as const },
+    { href: "/atividade", label: activityLabel, icon: "alert" as const },
   ];
   const profileCurrent = isCurrentTab("/definicoes", pathname);
   return (
@@ -171,7 +171,7 @@ export function ShellSidebar({
                     current ? cn(INDICATOR_FILL, "font-semibold text-primary-text before:bg-accent-soft") : cn(INDICATOR_IDLE, "font-medium text-primary-text hover:bg-accent-soft/60"),
                   )}
                 >
-                  <Icon name={item.icon} scale="l" className={cn("transition-colors", current ? "text-accent" : "text-secondary-text")} />
+                  <Icon name={current ? selectedIcon(item.icon) : item.icon} scale="l" className={cn("transition-colors", current ? "text-accent" : "text-secondary-text")} />
                   <span className="min-w-0 flex-1 truncate">{item.label}</span>
                   {bell ? (
                     <>

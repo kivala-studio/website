@@ -31,7 +31,7 @@ import { Icon, type IconName } from "@/ui/icons/icon";
  * points stay hidden until one does; the demo scenario `updates` fills them.
  */
 
-const ICONS: Record<MarketUpdateCategory, IconName> = { bodiva: "markets", issuers: "portfolio", market: "trend-up", notices: "document" };
+const ICONS: Record<MarketUpdateCategory, IconName> = { bodiva: "institution", issuers: "company", market: "trend-up", notices: "document" };
 const CATEGORY_KEYS: Record<MarketUpdateCategory, string | null> = {
   bodiva: null,
   issuers: "market.snapshot.issuers",

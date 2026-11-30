@@ -75,7 +75,7 @@ type IconButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children">
   variant?: IconButtonVariant;
 };
 
-/** Circular icon-only button; the label is required. A new icon (eye ↔ eye-off) grows in. */
+/** Circular icon-only button; the label is required. A new icon (unlock ↔ lock) grows in. */
 export function IconButton({ icon, label, variant = "filled", className, ...props }: IconButtonProps) {
   const glyph = useRef<SVGSVGElement>(null);
   useChangeAnimation(glyph, icon, ICON_IN);

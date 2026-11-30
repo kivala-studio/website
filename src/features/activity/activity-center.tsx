@@ -27,14 +27,14 @@ const FILTERS: readonly ActivityFilter[] = ["movements", "news"];
 
 const CATEGORY: Record<ActivityCategory, { icon: IconName; tint: string; key: string | null }> = {
   news: { icon: "news", tint: "text-accent bg-accent/12", key: "common.news" },
-  movements: { icon: "chart", tint: "text-comparison-orange bg-comparison-orange/12", key: "notifications.category.movements" },
+  movements: { icon: "trend-up", tint: "text-comparison-orange bg-comparison-orange/12", key: "notifications.category.movements" },
   portfolio: { icon: "portfolio", tint: "text-comparison-purple bg-comparison-purple/12", key: "notifications.category.portfolio" },
   // Same word in both languages on iOS.
   watchlist: { icon: "watchlist", tint: "text-positive bg-positive/12", key: null },
 };
 
 const EMPTY: Record<ActivityFilter, { icon: IconName; title: string; message: string }> = {
-  movements: { icon: "chart", title: "notifications.activity.noMovementsTitle", message: "notifications.activity.noMovementsMessage" },
+  movements: { icon: "trend-up", title: "notifications.activity.noMovementsTitle", message: "notifications.activity.noMovementsMessage" },
   news: { icon: "news", title: "notifications.activity.noNewsTitle", message: "notifications.activity.noNewsMessage" },
 };
 

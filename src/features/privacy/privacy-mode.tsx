@@ -96,7 +96,7 @@ export function PrivacyModeButton({ className }: { className?: string }) {
   return (
     <>
       <IconButton
-        icon={enabled ? "eye-off" : "eye"}
+        icon={enabled ? "lock" : "unlock"}
         label={t(enabled ? "showValues" : "hideValues")}
         onClick={toggle}
         className={className}

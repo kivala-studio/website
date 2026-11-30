@@ -76,7 +76,7 @@ export default async function ProfilePage() {
         </DisclosureRow>
         <LinkRow href={INDEXABLE_PAGES.terms} icon="document" label={t("common.terms")} />
         <LinkRow href={INDEXABLE_PAGES.policy} icon="shield-check" label={t("common.privacyPolicy")} />
-        <DisclosureRow icon="markets" label={t("settings.dataSources.title")}>
+        <DisclosureRow icon="institution" label={t("settings.dataSources.title")}>
           <p>{t("settings.dataSources.description")}</p>
         </DisclosureRow>
       </SettingsGroup>

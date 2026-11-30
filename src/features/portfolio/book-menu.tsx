@@ -226,7 +226,7 @@ function ManageBooksDialog({
           {model.books.map((book) => (
             <li key={book.id} className="flex min-h-14 items-center gap-2">
               <button type="button" className="flex min-h-11 min-w-0 flex-1 items-center gap-3 text-left text-body text-primary-text" onClick={() => onRename(book)}>
-                <Icon name="portfolio" className="text-secondary-text" />
+                <Icon name="layers" className="text-secondary-text" />
                 <span className="truncate">{book.name}</span>
               </button>
               <IconButton icon="edit" label={t("portfolioBooks.rename")} onClick={() => onRename(book)} />

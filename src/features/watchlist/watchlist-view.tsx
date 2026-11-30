@@ -131,7 +131,7 @@ export function WatchlistView({ rows, renderedAt }: { rows: readonly CatalogueRo
       {
         kind: "item",
         label: t("common.alerts"),
-        icon: "notification",
+        icon: "alert",
         onSelect: () => setAlerting(id),
       },
       {
@@ -291,7 +291,7 @@ export function WatchlistView({ rows, renderedAt }: { rows: readonly CatalogueRo
           ) : null}
           {activeAlerts.length > 0 ? (
             <span className="inline-flex min-h-11 items-center gap-2 text-secondary text-secondary-text">
-              <Icon name="alert" className="text-accent" />
+              <Icon name="alert-filled" className="text-accent" />
               {t("common.activeAlertsCount", {
                 arg1: format.count(activeAlerts.length),
               })}
@@ -406,7 +406,7 @@ export function WatchlistView({ rows, renderedAt }: { rows: readonly CatalogueRo
                     <TableCell className="relative z-10 pl-1 last:pr-2 desk:last:pr-4 max-[22.5rem]:px-0!">
                       <span className="flex items-center justify-end gap-1">
                         <IconButton
-                          icon={count > 0 ? "alert" : "notification"}
+                          icon={count > 0 ? "alert-filled" : "alert"}
                           variant="plain"
                           label={
                             count > 0

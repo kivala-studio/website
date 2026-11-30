@@ -2,8 +2,7 @@
 //
 //   node scripts/generate-icons.mjs
 //
-// design/icon-pack/masters.json is a copy of iOS Tools/IconPack/masters.json plus the web-only `menu` (the public
-// header's menu button), drawn on the same grid.
+// design/icon-pack/masters.json is a byte-for-byte copy of iOS Tools/IconPack/masters.json: edit it there.
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 

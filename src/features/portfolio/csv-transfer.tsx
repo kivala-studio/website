@@ -100,7 +100,7 @@ export function CsvTransfer({ model }: { model: PortfolioModel }) {
           {t("portfolio.csvTransfer.export")}
         </Button>
       ) : null}
-      <Button kind="secondary" size="compact" icon="document" onClick={openStatement} data-testid="statement-read">
+      <Button kind="secondary" size="compact" icon="scan" onClick={openStatement} data-testid="statement-read">
         {t("statement.read")}
       </Button>
       <input

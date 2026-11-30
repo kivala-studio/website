@@ -11,7 +11,7 @@ export function ArticleMetadata({ article }: { article: Pick<NewsArticle, "recap
   return (
     <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-caption font-medium text-secondary-text">
       <span className="inline-flex items-center gap-1">
-        <Icon name={article.isRecap ? "chart" : "news"} />
+        <Icon name={article.isRecap ? "bars" : "news"} />
         {t(newsKindKey(article))}
       </span>
       <span aria-hidden>·</span>

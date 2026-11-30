@@ -6,13 +6,13 @@ import type { IconName } from "@/ui/icons/icon";
  * so it stays equal to the app bundle; this module only adds what the web needs: a Portuguese URL slug and an icon.
  */
 export const LESSONS = [
-  { id: "bodiva", slug: "bodiva", icon: "markets" },
+  { id: "bodiva", slug: "bodiva", icon: "institution" },
   { id: "shares", slug: "acoes", icon: "trend-up" },
-  { id: "bonds", slug: "obrigacoes", icon: "document" },
+  { id: "bonds", slug: "obrigacoes", icon: "bond" },
   { id: "quote", slug: "ler-uma-cotacao", icon: "chart" },
-  { id: "income", slug: "dividendos-e-cupoes", icon: "calendar" },
+  { id: "income", slug: "dividendos-e-cupoes", icon: "dividend" },
   { id: "orders", slug: "comprar-e-vender", icon: "exchange" },
-  { id: "risk", slug: "risco-e-diversificacao", icon: "shield-check" },
+  { id: "risk", slug: "risco-e-diversificacao", icon: "scale" },
 ] as const satisfies readonly { id: string; slug: string; icon: IconName }[];
 
 export type Lesson = (typeof LESSONS)[number];

@@ -118,7 +118,7 @@ function Totals({ events, today }: { events: readonly IncomeEvent[]; today: stri
         ))}
       </dl>
       <p className="flex items-center gap-2 text-secondary text-secondary-text" data-testid="income-reminders">
-        <Icon name="notification" />
+        <Icon name="alert" />
         {t("site.portfolio.remindersInApps")}
       </p>
     </Card>

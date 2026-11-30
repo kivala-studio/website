@@ -9,7 +9,7 @@ import { Icon, type IconName } from "../icons/icon";
  */
 
 /**
- * Two icons in one place, the other one shrinking away while the shown one grows in (menu ↔ close, eye ↔ eye-off,
+ * Two icons in one place, the other one shrinking away while the shown one grows in (menu ↔ close, unlock ↔ lock,
  * star ↔ filled star). `turn` adds a quarter turn. Decorative: the control around it carries the name and state.
  */
 export function IconSwap({

@@ -62,7 +62,7 @@ export function watchlistPresentation(insight: Insight, symbols: ReadonlyMap<str
           t("watchlist.breadth.context", { arg1: String(fact.value.unchanged), arg2: String(fact.value.assetCount), arg3: span }),
           // The period already reads on the context line.
           t("watchlist.breadth.description", { arg1: "" }),
-          "watchlist",
+          "list",
         ),
         summaryTitle: t("watchlist.insight.watchedSecurities"),
       };

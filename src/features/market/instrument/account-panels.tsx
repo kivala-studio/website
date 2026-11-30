@@ -192,7 +192,7 @@ export function InstrumentActions({ instrument, security, at, points }: { instru
       : counts.paused === 1
         ? t("assetDetails.alerts.onePaused")
         : t("assetDetails.alerts.manyPaused", { arg1: format.count(counts.paused) });
-  const alertIcon = !counts || counts.enabled + counts.paused === 0 ? "notification" : "alert";
+  const alertIcon = !counts || counts.enabled + counts.paused === 0 ? "alert" : counts.enabled > 0 ? "alert-filled" : "alert-off";
 
   return (
     <div className="flex flex-col gap-3" data-testid="instrument-actions">
@@ -216,7 +216,7 @@ export function InstrumentActions({ instrument, security, at, points }: { instru
       </div>
       {/* Side by side while both titles fit on one line, one per row otherwise (a long alert count). */}
       <div className="flex flex-wrap gap-2">
-        <Button kind="secondary" icon="chart" onClick={() => setComparing(true)} disabled={!security} data-testid="compare" className="w-auto! flex-auto whitespace-nowrap">
+        <Button kind="secondary" icon="compare" onClick={() => setComparing(true)} disabled={!security} data-testid="compare" className="w-auto! flex-auto whitespace-nowrap">
           {t("common.compare")}
         </Button>
         <Button icon={alertIcon} onClick={() => setAlertsOpen(true)} data-testid="alerts" className="w-auto! flex-auto whitespace-nowrap">
