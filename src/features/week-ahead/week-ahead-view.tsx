@@ -152,7 +152,7 @@ function EventRow({ item, text }: { item: WeekItem; text: ReturnType<typeof week
       <p className="font-display text-body font-semibold text-primary-text">{title}</p>
       <p className="text-caption text-secondary-text">{text.timing(event)}</p>
       <p className="flex items-center gap-1.5 text-caption text-secondary-text">
-        <Icon name={event.status === "tentative" ? "history" : "calendar"} />
+        <Icon name={event.status === "tentative" ? "clock" : "calendar"} />
         {text.status(event.status)}
       </p>
       {item.relationship !== "market" ? <p className="text-caption font-semibold text-accent">{text.relationship(item.relationship)}</p> : null}

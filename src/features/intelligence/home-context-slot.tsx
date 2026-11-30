@@ -253,7 +253,7 @@ function featureCard(
     case "discovery":
       return {
         href: "/inicio",
-        icon: "chart",
+        icon: "search",
         eyebrow: t("intelligence.discover.eyebrow"),
         headline: content.headline,
         detail: content.detail,

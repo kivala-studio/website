@@ -141,7 +141,7 @@ export function FeedbackAndStates() {
                 <FinancialValue value="1250000" digits={0} style="price" />
               </SensitiveValue>
               <IconButton
-                icon={hidden ? "eye" : "eye-off"}
+                icon={hidden ? "lock" : "unlock"}
                 label={hidden ? t("components.privacy.showValues") : t("components.privacy.hideValues")}
                 onClick={() => setHidden((value) => !value)}
               />

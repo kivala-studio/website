@@ -142,7 +142,7 @@ export function WatchlistVisual() {
               <span className="flex min-w-18 justify-end max-sm:hidden">
                 <ChangeBadge value={row.change} />
               </span>
-              <Icon name={row.alert ? "alert" : "notification"} className={cn("text-[1.125rem]", row.alert ? "text-accent" : "text-secondary-text")} />
+              <Icon name={row.alert ? "alert-filled" : "alert"} className={cn("text-[1.125rem]", row.alert ? "text-accent" : "text-secondary-text")} />
             </li>
           ))}
         </ul>

@@ -99,7 +99,7 @@ export function UnusualActivityView({ rows }: { rows: readonly CatalogueRow[] })
             data-testid="unusual-refresh"
           />
           {account ? (
-            <IconButton icon="notification" label={t("unusualActivity.settings.notifications")} onClick={() => setSettings(true)} data-testid="unusual-settings" />
+            <IconButton icon="alert" label={t("unusualActivity.settings.notifications")} onClick={() => setSettings(true)} data-testid="unusual-settings" />
           ) : null}
         </div>
       </div>
@@ -116,7 +116,7 @@ export function UnusualActivityView({ rows }: { rows: readonly CatalogueRow[] })
           }
         />
       ) : groups.length === 0 ? (
-        <EmptyState icon="chart" title={t("unusualActivity.empty")} message={t("unusualActivity.disclaimer")} />
+        <EmptyState icon="pulse" title={t("unusualActivity.empty")} message={t("unusualActivity.disclaimer")} />
       ) : (
         <FadeIn>
           <Card className="flex flex-col gap-2 py-2!" data-testid="unusual-activity">

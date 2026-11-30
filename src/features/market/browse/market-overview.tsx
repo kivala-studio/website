@@ -109,14 +109,14 @@ export function IndexInfo() {
           </section>
           <section className="flex flex-col gap-2">
             <h3 className="flex items-center gap-2 text-section text-primary-text">
-              <Icon name="markets" />
+              <Icon name="institution" />
               {t("components.indexInfo.dataSource")}
             </h3>
             <p className="text-secondary text-secondary-text">{t("market.index.dataSourceDisclosure")}</p>
           </section>
           <section className="flex flex-col gap-3 rounded-large border border-warning/25 bg-warning/8 p-4">
             <h3 className="flex items-center gap-2 text-section text-warning">
-              <Icon name="shield-check" />
+              <Icon name="shield-alert" />
               {t("components.indexInfo.legalNotice")}
             </h3>
             <p className="text-caption text-secondary-text">{t("market.index.legalNotice")}</p>

@@ -274,7 +274,7 @@ export function ComparisonSheet({ open, onClose, base }: { open: boolean; onClos
                     >
                       <SecurityLogo symbol={security.symbol} logoUrl={security.logoURL} size="s" />
                       <span className="flex-1 text-body font-semibold text-primary-text">{security.symbol}</span>
-                      <IconSwap icons={["add", "check-circle"]} show={chosen ? 1 : 0} className={cn("transition-colors", chosen ? "text-accent" : "text-tertiary-text")} />
+                      <IconSwap icons={["add-circle", "check-circle-filled"]} show={chosen ? 1 : 0} className={cn("transition-colors", chosen ? "text-accent" : "text-tertiary-text")} />
                     </button>
                   </li>
                 );

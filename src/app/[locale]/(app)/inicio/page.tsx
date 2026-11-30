@@ -95,7 +95,7 @@ export default async function HomePage() {
             data-testid="home-simulator"
           >
             <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent/12 text-accent">
-              <Icon name="calculator" />
+              <Icon name="sliders" />
             </span>
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
               <span className="text-body font-semibold text-primary-text">{t("common.simulateInvestment")}</span>

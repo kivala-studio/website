@@ -8,6 +8,12 @@ export type { IconName } from "./icon-pack";
 /** S, M, L follow the surrounding font size like the iOS symbol scales. */
 const SCALE = { s: "size-[0.783em]", m: "size-[1em]", l: "size-[1.29em]" } as const;
 
+/** The icon of a selected destination: the filled twin where the pack has one. */
+export function selectedIcon(name: IconName): IconName {
+  const filled = `${name}-filled`;
+  return filled in ICON_PACK ? (filled as IconName) : name;
+}
+
 type IconProps = Omit<SVGProps<SVGSVGElement>, "children"> & {
   name: IconName;
   scale?: keyof typeof SCALE;

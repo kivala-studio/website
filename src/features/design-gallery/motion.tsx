@@ -276,7 +276,7 @@ export function MotionSection() {
             </Variant>
             <Variant label="IconButton icon={…}">
               <IconButton
-                icon={hidden ? "eye-off" : "eye"}
+                icon={hidden ? "lock" : "unlock"}
                 label={hidden ? t("components.privacy.showValues") : t("components.privacy.hideValues")}
                 onClick={() => setHidden((value) => !value)}
               />

@@ -124,7 +124,7 @@ export function PlusPrompt() {
       data-variant={shown.prompt}
     >
       <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
-        <Icon name={renew ? "calendar" : "wallet"} />
+        <Icon name={renew ? "calendar" : "premium"} />
       </span>
       <div className="flex min-w-0 flex-1 flex-col items-start gap-3 max-sm:pt-2 sm:flex-row sm:items-center sm:gap-4">
         <p id={lineID} className="min-w-0 flex-1 text-body text-primary-text">

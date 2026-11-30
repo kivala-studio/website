@@ -269,7 +269,7 @@ export function AccountSetup({ userID, initialName, instruments, watchedIDs }: P
                             {isWatched ? <span className="text-caption text-secondary-text">{t("common.alreadyOnWatchlist")}</span> : null}
                           </span>
                           <IconSwap
-                            icons={["add", "check-circle"]}
+                            icons={["add-circle", "check-circle-filled"]}
                             show={isSelected || isWatched ? 1 : 0}
                             scale="l"
                             className={cn("transition-colors", isSelected || isWatched ? "text-accent" : "text-secondary-text")}
