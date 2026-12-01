@@ -90,7 +90,7 @@ test("@engines portfolio tiles sit in each dashboard section and open the detail
   expect(await serious(page, '[data-testid="portfolio-insight-detail"]')).toEqual([]);
 });
 
-test("@engines privacy mode hides the tiles and every personal row", async ({ page, context }) => {
+test("@engines privacy mode hides the portfolio and keeps the watchlist reading", async ({ page, context }) => {
   await open(page, context, SATURDAY, "/carteira", [["investao-privacy", "on"]]);
   await expect(page.getByTestId("portfolio")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Distribuição" })).toBeVisible();
@@ -102,7 +102,7 @@ test("@engines privacy mode hides the tiles and every personal row", async ({ pa
   await expect(discover.locator('[data-category="portfolio"]')).toHaveCount(0);
   await page.goto("/lista");
   await expect(page.getByTestId("watchlist-row").first()).toBeVisible();
-  await expect(page.getByTestId("watchlist-reading")).toHaveCount(0);
+  await expect(page.getByTestId("watchlist-reading")).toHaveCount(1);
 });
 
 test("@engines Activity lists the weekly reading beside the server rows", async ({ page, context }) => {

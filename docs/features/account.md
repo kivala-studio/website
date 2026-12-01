@@ -109,9 +109,10 @@ Result values shown on the account page: `cancelled`, `retry`, `connection`, `si
 
 `src/domain/privacy/privacy.ts`, `src/features/privacy`.
 
-- A per-browser preference in the cookie `investao-privacy` (value `on`, one year), so the server renders personal values already hidden.
+- A per-browser preference in the cookie `investao-privacy` (value `on`, one year), so the server renders portfolio values already hidden.
 - Hidden values are replaced by `••••••`; the real value is not in the page (`Private` in `src/features/portfolio/portfolio-ui.tsx`).
 - While hidden, rows that could reveal position size by their order sort by instrument id (`orderWhileHidden`).
+- Only the portfolio is hidden: alert thresholds, watchlist readings and instrument values stay visible, and content about an instrument that is only held counts as portfolio (`src/domain/intelligence/privacy.ts`).
 - It stops personalisation capture and hides the portfolio tiles of the weekly reading.
 - It is kept across sign-out.
 

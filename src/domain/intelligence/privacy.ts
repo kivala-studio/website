@@ -24,7 +24,8 @@ export function allows(policy: IntelligencePrivacyPolicy, classification: Intell
     case "notificationPreview":
       return classification === "publicMarket";
     case "inApp":
-      return !privacyEnabled || classification === "publicMarket";
+      // Privacy mode belongs to the portfolio; watchlist and market content stays visible.
+      return !privacyEnabled || classification !== "privateFinancial";
     case "widget":
       if (classification === "publicMarket") return true;
       return !privacyEnabled && (classification === "personalContext" || (policy.authorizesFinancial ?? false));
@@ -36,6 +37,8 @@ export function allows(policy: IntelligencePrivacyPolicy, classification: Intell
 
 export function privacyClassification(insight: Insight): IntelligencePrivacyClassification {
   const { fact, category, type, relevance } = insight;
+  // Content that is only relevant because it is held reveals the portfolio.
+  if (category === "portfolio" || (relevance.isHeld && !relevance.isWatched)) return "privateFinancial";
   switch (fact.kind) {
     case "portfolioPerformance":
     case "portfolioAllocation":

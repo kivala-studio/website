@@ -247,7 +247,7 @@ export function alertItems(deliveries: readonly AlertDelivery[]): ActivityItem[]
       destination: { kind: "instrument", securityID: first.securityID },
       priority: 0,
       read: copies.some((copy) => copy.read),
-      privacy: "private_financial",
+      privacy: "personal_context",
       newsWindow: false,
       copy: { kind: "alert", symbol: first.symbol },
       notificationIDs: [],
@@ -313,10 +313,10 @@ export function activityDays(items: readonly ActivityItem[], filter: ActivityFil
 }
 
 /**
- * Privacy mode (W10): every row that is not public market information shows a generic title and the hidden-content
+ * Privacy mode (W10): portfolio rows show a generic title and the hidden-content
  * line. Unavailable rows already say nothing personal.
  */
-export const isMasked = (item: ActivityItem, privacyMode: boolean) => privacyMode && item.copy.kind !== "unavailable" && item.privacy !== "public_market";
+export const isMasked = (item: ActivityItem, privacyMode: boolean) => privacyMode && item.copy.kind !== "unavailable" && item.privacy === "private_financial";
 
 const DESTINATIONS = ["instrument", "article", "wrap", "portfolio", "watchlist", "unusualDigest", "none"];
 

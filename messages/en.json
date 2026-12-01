@@ -739,7 +739,7 @@
       "disabledAnnouncement": "Privacy Mode disabled",
       "enabledAnnouncement": "Privacy Mode enabled",
       "explanationDetail": "public quotes and editing fields remain visible. Does not change system notifications.",
-      "explanationIntro": "Hides portfolio and alert values in this app. Instruments, chart trends, ",
+      "explanationIntro": "Hides portfolio values in this app. Instruments, chart trends, ",
       "gotIt": "Got it",
       "hideValues": "Hide values",
       "protectedContent": "invest.ao. Protected content.",

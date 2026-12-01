@@ -154,8 +154,7 @@ export function resolveHomeContext(raw: HomeContextInput, dependencies: HomeCont
       if (offer) return offer;
       const personal = wrapFeature(input, dependencies, true);
       if (personal) return personal;
-      const policy = { surface: "inApp", privacyEnabled: input.hidesPersonalValues } as const;
-      const insight = allows(policy, "personalContext") ? (dependencies.watchlistCandidate?.(insights) ?? null) : null;
+      const insight = dependencies.watchlistCandidate?.(insights) ?? null;
       if (insight) {
         return {
           content: { kind: "watchlist", insight },
@@ -208,7 +207,6 @@ function wrapFeature(input: HomeContextInput, dependencies: HomeContextDependenc
   }
   const highlight = wrap.watchedHighlight;
   if (
-    allows(policy, "personalContext") &&
     highlight &&
     wrap.watchedCount > 0 &&
     !highlight.percentage.isNaN() &&

@@ -57,12 +57,13 @@ test("lists the week's sourced dates by day, related ones first", async ({ page,
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 
-test("privacy mode removes every relationship", async ({ page, context }) => {
+test("privacy mode removes the portfolio relationship", async ({ page, context }) => {
   await signIn(context, "open", [["investao-privacy", "on"]]);
   await page.goto("/semana");
   await expect(events(page)).toHaveCount(4);
-  await expect(page.getByTestId("week-ahead-summary")).toHaveText("4 eventos anunciados para a próxima semana");
-  await expect(page.getByText("Relacionado com", { exact: false })).toHaveCount(0);
+  await expect(page.getByTestId("week-ahead-summary")).toHaveText("3 eventos relacionados com a tua lista");
+  await expect(page.locator('[data-relationship="portfolio"]')).toHaveCount(0);
+  await expect(page.getByText("Relacionado com ações na tua carteira", { exact: false })).toHaveCount(0);
 });
 
 test("an empty source says so without claiming there is nothing", async ({ page, context }) => {

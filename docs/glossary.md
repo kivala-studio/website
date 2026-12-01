@@ -34,7 +34,7 @@
 | Week ahead | Announced dated events of the next civil week |
 | Unusual activity | Per-session signals from `get_unusual_activity` |
 | Market information, update | Notices carried in the snapshot (`MarketUpdate`) |
-| Privacy mode | The per-browser setting that hides personal values |
+| Privacy mode | The per-browser setting that hides portfolio values |
 | Account setup | The name and first-watchlist steps after a first sign-in |
 | Stage | A full-bleed fill with its on-colour (`stage-brand`, `stage-deep`, `stage-ink`, `stage-pale`) |
 | Panel | The flat card surface (`panel` utility) |
