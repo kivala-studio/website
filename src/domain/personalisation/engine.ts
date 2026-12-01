@@ -15,7 +15,7 @@ import {
   minimumSignificance,
   significanceWeight,
 } from "./configuration";
-import { type Relationship, type UserInterestProfile, interestProfile, interestWeight, relationship, relationshipWeight } from "./profile";
+import { type Relationship, type UserInterestProfile, interestWeight, relationship, relationshipWeight } from "./profile";
 
 /*
  * iOS `PersonalizationEngine`: one deterministic selection. Domain adapters establish truth and significance first.
@@ -240,8 +240,8 @@ function calculate(
     homeShown: aliasClosure(input.exposure.homeShown, candidates),
   };
   const context: PersonalizationContext = { ...input, exposure };
-  const allowsPersonalContext = allows({ surface: "inApp", privacyEnabled: context.hidesPersonalValues }, "personalContext");
-  const profile = allowsPersonalContext ? context.profile : interestProfile();
+  const allowsPortfolio = allows({ surface: "inApp", privacyEnabled: context.hidesPersonalValues }, "privateFinancial");
+  const profile = allowsPortfolio ? context.profile : { ...context.profile, holdingIDs: new Set<string>() };
   const significanceOnly = isSignificanceOnly(configuration);
   const groups = new Map<string, PersonalizationCandidate[]>();
   for (const candidate of candidates) groups.set(candidate.id, [...(groups.get(candidate.id) ?? []), candidate]);
@@ -274,7 +274,7 @@ function calculate(
       novelty: novelty === 0 ? 0 : novelty,
       interest: interestWeight(profile, candidate.assets, configuration),
       marketImportance: candidate.isMarketWide && atLeast(candidate.significance, "material") ? configuration.significantMarketWeight : 0,
-      feedback: allowsPersonalContext && !significanceOnly ? feedbackAdjustment(candidate, context.surface, exposure.feedback, context.now) : 0,
+      feedback: !significanceOnly ? feedbackAdjustment(candidate, context.surface, exposure.feedback, context.now) : 0,
     };
     return {
       candidate,

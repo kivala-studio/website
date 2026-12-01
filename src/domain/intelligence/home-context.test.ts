@@ -171,11 +171,11 @@ describe("Home context resolver", () => {
     expect(resolve(input(saturday, "weekend", weeklyWrap(false, false, true), { discovery: staleOffer }))).not.toBeNull();
   });
 
-  it("hides the personal headline in privacy mode", () => {
+  it("hides only the portfolio headline in privacy mode", () => {
     const saturday = day(2026, 9, 26, 11);
     expect(resolve(input(saturday, "weekend", weeklyWrap(true, true, true), { hidesPersonalValues: true }))).not.toBeNull();
     const friday = day(2026, 9, 25, 16);
-    expect(resolve(input(friday, "postClose", weeklyWrap(true, true, true), { hidesPersonalValues: true }))?.content.kind).toBe("weeklyClose");
+    expect(resolve(input(friday, "postClose", weeklyWrap(true, true, true), { hidesPersonalValues: true }))?.content.kind).toBe("watchlistMoverWrap");
   });
 
   it("shows the wrap through Sunday and ends at Luanda midnight", () => {
@@ -187,7 +187,7 @@ describe("Home context resolver", () => {
     expect(resolve(input(day(2026, 9, 28), "closed", wrap))).toBeNull();
   });
 
-  it("falls back to a watchlist reading on Saturday, never in privacy mode", () => {
+  it("falls back to a watchlist reading on Saturday, in privacy mode too", () => {
     const saturday = day(2026, 9, 26, 11);
     const insight = { id: "watch-1", type: "watchlistMovement", expiresAt: saturday + 60_000 } as unknown as Insight;
     const dependencies = {
@@ -200,7 +200,7 @@ describe("Home context resolver", () => {
     expect(feature?.destination).toEqual({ kind: "watchlist" });
     expect(feature?.expiresAt).toBe(saturday + 60_000);
     expect(feature?.exposureKeys).toEqual(["fact:watch-1"]);
-    expect(resolveHomeContext({ ...base, hidesPersonalValues: true }, dependencies)).toBeNull();
+    expect(resolveHomeContext({ ...base, hidesPersonalValues: true }, dependencies)?.destination).toEqual({ kind: "watchlist" });
     expect(resolveHomeContext(base, { ...dependencies, availability: availability(saturday, ["personalization_engine"]) })).toBeNull();
   });
 

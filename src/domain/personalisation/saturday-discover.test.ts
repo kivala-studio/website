@@ -343,12 +343,12 @@ describe("SaturdayDiscoverRanking", () => {
     expect(isDiscoverSaturday({ ...boundary, calendarValidUntil: boundary.now })).toBe(false);
   });
 
-  it("withdraws personal candidates in privacy mode and after membership is removed", () => {
+  it("withdraws portfolio candidates in privacy mode and after membership is removed", () => {
     const facts = evaluate({ A: 4, B: 5 }, { watched: ["A"], portfolio: true });
     const ctx = context(["A", "B"], { heldIDs: set("A"), watchedIDs: set("A"), hidesPersonalValues: true });
     const result = selectDiscover(facts, ctx);
     expect(result.length).toBeGreaterThan(0);
-    expect(result.every((s) => s.insight.relatedAssetIDs.join() === "B")).toBe(true);
+    expect(result.every((s) => s.category !== "portfolio")).toBe(true);
     const removed = selectDiscover(facts, { ...ctx, hidesPersonalValues: false, heldIDs: set(), watchedIDs: set() });
     expect(removed.every((s) => s.insight.category === "market")).toBe(true);
   });

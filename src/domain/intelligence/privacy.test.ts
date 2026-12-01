@@ -98,12 +98,13 @@ describe("intelligence privacy", () => {
       expect(allows(optedInButHidden, "personalContext")).toBe(false);
     }
     expect(allows({ surface: "inApp", privacyEnabled: true }, "publicMarket")).toBe(true);
-    expect(allows({ surface: "inApp", privacyEnabled: true }, "personalContext")).toBe(false);
+    expect(allows({ surface: "inApp", privacyEnabled: true }, "personalContext")).toBe(true);
+    expect(allows({ surface: "inApp", privacyEnabled: true }, "privateFinancial")).toBe(false);
     expect(allows({ surface: "inApp" }, "privateFinancial")).toBe(true);
   });
 
-  it("removes every personal chapter from playback without mutating the saved wrap", () => {
-    expect(presentationStories(wrap, true).map((story) => story.kind)).toEqual(["opening", "marketRise", "summary"]);
+  it("removes only portfolio chapters from playback without mutating the saved wrap", () => {
+    expect(presentationStories(wrap, true).map((story) => story.kind)).toEqual(["opening", "marketRise", "watchlistHighlight", "watchlist", "personalStat", "summary"]);
     expect(presentationStories(wrap, false)).toHaveLength(wrap.stories.length);
     expect(wrap.portfolio?.endValue.toString()).toBe("3200000");
     expect(wrap.watchedCount).toBe(7);

@@ -165,7 +165,7 @@ describe("account notifications", () => {
     expect(nextCursor([])).toBeNull();
   });
 
-  it("privacy mode hides personal rows and keeps public market facts", () => {
+  it("privacy mode hides portfolio rows and keeps everything else", () => {
     const options = { ...tools("pt"), symbolOf: () => undefined, privacyMode: true };
     const personal = account({ category: "portfolio_daily", security_id: null, composition: { title: "A tua carteira ganhou 120 000 Kz", body: "+3,2%", privacyClass: "private_financial" } });
     const text = activityText(personal, options);
@@ -176,7 +176,7 @@ describe("account notifications", () => {
     });
     expect(activityText(account(), options).title).toBe("UNITEL está a mexer");
     const [alert] = alertItems([decodeAlertDelivery(delivery())!]);
-    expect(activityText(alert, options).title).toBe("Nova informação em invest.ao");
+    expect(activityText(alert, options).title).not.toBe("Nova informação em invest.ao");
   });
 });
 

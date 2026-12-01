@@ -66,9 +66,8 @@ const EMPTY: Reading = { insights: [], savedAt: null, partial: false };
 export function useWatchlistReading(): Reading {
   const intelligence = useIntelligence();
   const market = useMarketState();
-  const hides = usePrivacyMode();
   const now = useNow(intelligence?.coordinator.nextExpiry() ?? null);
-  if (!intelligence || hides) return EMPTY;
+  if (!intelligence) return EMPTY;
   const { coordinator, state } = intelligence;
   const securities = market.load.kind === "loaded" ? market.load.snapshot.securities : [];
   const watched = state.watchedIDs;

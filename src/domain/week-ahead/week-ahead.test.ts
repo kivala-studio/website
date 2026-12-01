@@ -239,14 +239,13 @@ describe("week ahead", () => {
     expect(selectWeek({ events: [event("A")], fetchedAt: now + 1_000 }, context()).ranked).toHaveLength(0);
   });
 
-  it("links issuer dividends to equities only; privacy removes every relationship", () => {
+  it("links issuer dividends to equities only; privacy removes the portfolio relationship", () => {
     const selected = selection([replacing(event("A"), { relatedIDs: [] })], ["C"]);
     expect(selected.portfolioCount).toBe(0);
     expect(selected.ranked[0].event.relatedSecurityIDs).toEqual(["A"]);
     const hidden = selectWeek(batch([event("A"), event("B")]), context(["A"], ["B"], true));
-    expect([hidden.portfolioCount, hidden.watchlistCount]).toEqual([0, 0]);
+    expect([hidden.portfolioCount, hidden.watchlistCount]).toEqual([0, 1]);
     expect(text.summary(hidden)).not.toContain("carteira");
-    expect(text.summary(hidden)).not.toContain("lista");
   });
 
   it("never turns unsupported kinds into live content", () => {

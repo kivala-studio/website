@@ -151,7 +151,6 @@ export function eligible(insight: Insight, context: InsightPersonalizationContex
   if (insight.category === "watchlist" && !isSubset(assets, context.watchedIDs)) return false;
   const policy = { surface: "inApp", privacyEnabled: context.hidesPersonalValues ?? false } as const;
   if (!allows(policy, privacyClassification(insight))) return false;
-  if (!allows(policy, "personalContext") && intersects(assets, new Set([...context.heldIDs, ...context.watchedIDs]))) return false;
   if (!isPublication(insight) && !financialEvidence(insight)) return false;
   const fullView = surface === "portfolio" || surface === "weeklyWrap";
   const noteworthy = SIGNIFICANCE.noteworthyMovement;
@@ -196,7 +195,7 @@ export function insightCandidate(
   issuerByAsset: ReadonlyMap<string, string> = new Map(),
 ): PersonalizationCandidate {
   const assets = focalAssets(insight);
-  const held = insight.category === "portfolio" || intersects(assets, context.heldIDs);
+  const held = insight.category === "portfolio" || (!context.hidesPersonalValues && intersects(assets, context.heldIDs));
   const watched = intersects(assets, context.watchedIDs);
   const category = isPublication(insight) ? "news" : held ? "portfolio" : watched ? "watchlist" : "market";
   const permitted = personalizationAvailability(context.now).permits(insight.type);

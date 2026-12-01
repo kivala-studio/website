@@ -20,7 +20,7 @@ async function signIn(context: BrowserContext, tier: "free" | "plus") {
 
 const cookieNames = async (context: BrowserContext) => (await context.cookies()).map((cookie) => cookie.name);
 
-test("privacy mode hides personal content, explains itself once and stays after reload and sign-out", async ({ page, context }) => {
+test("privacy mode hides portfolio content, explains itself once and stays after reload and sign-out", async ({ page, context }) => {
   await signIn(context, "plus");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/atividade");
@@ -38,11 +38,11 @@ test("privacy mode hides personal content, explains itself once and stays after 
 
   // Rendered hidden by the server: no value flashes on load.
   const html = await (await page.request.get("/atividade")).text();
-  expect(html).not.toContain("carteira ganhou terreno");
+  expect(html).not.toContain("a carteira subiu 1,20%");
   await page.reload();
   await expect(page.getByRole("button", { name: "Mostrar valores" })).toBeVisible();
 
-  // Alert thresholds are personal too; screen readers hear "Valor oculto".
+  // Alert thresholds are not portfolio values, so they stay visible.
   await page.goto("/lista");
   await expect(page.getByTestId("watchlist-count")).toBeVisible();
   // The third row has no alert yet in the Plus demo.
@@ -52,15 +52,15 @@ test("privacy mode hides personal content, explains itself once and stays after 
   await page.getByTestId("alert-kind").selectOption("volume_above_average");
   await page.getByTestId("save-alert").click();
   await expect(panel.getByTestId("alert-rule")).toContainText("Volume acima da média");
-  await expect(panel.getByTestId("alert-rule")).not.toContainText("2×");
-  await expect(panel.getByTestId("alert-rule").getByText("Valor oculto")).toHaveCount(1);
-  // Turning it back on later does not explain again.
-  await panel.getByRole("button", { name: "Mostrar valores" }).click();
   await expect(panel.getByTestId("alert-rule")).toContainText("2×");
-  await panel.getByRole("button", { name: "Ocultar valores" }).click();
-  await expect(page.getByRole("dialog", { name: "Valores ocultos" })).toHaveCount(0);
 
   await page.keyboard.press("Escape");
+  // Turning it back on later does not explain again.
+  await page.goto("/atividade");
+  await page.getByRole("button", { name: "Mostrar valores" }).click();
+  await page.getByRole("button", { name: "Ocultar valores" }).click();
+  await expect(page.getByRole("dialog", { name: "Valores ocultos" })).toHaveCount(0);
+
   await page.goto("/definicoes");
   await page.getByRole("button", { name: "Terminar sessão" }).click();
   await expect(page).toHaveURL(/\/entrar$/);

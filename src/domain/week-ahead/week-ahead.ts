@@ -323,7 +323,7 @@ export function selectWeek(batch: EventBatch, context: WeekContext, previous: re
   const available = new Set(context.securities.map((security) => security.id));
   const equities = new Set(context.securities.filter((security) => security.isEquity).map((security) => security.id));
   const held = context.hidesPersonalValues ? new Set<string>() : context.heldIDs;
-  const watched = context.hidesPersonalValues ? new Set<string>() : context.watchedIDs;
+  const watched = context.watchedIDs;
   const older = new Map<string, MarketEvent>();
   for (const event of previous) {
     const kept = older.get(semanticKey(event));

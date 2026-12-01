@@ -29,7 +29,7 @@ export interface ActivityText {
 
 /**
  * What one row says. Alerts never show their threshold: the inbox names the instrument and points to it. With
- * privacy mode on, non-public rows keep only a generic title.
+ * privacy mode on, portfolio rows keep only a generic title.
  */
 export function activityText(
   item: ActivityItem,

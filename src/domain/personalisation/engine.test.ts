@@ -110,16 +110,13 @@ describe("PersonalizationEngine", () => {
     expect(feedbackAdjustment(bai, "watchlist", [record], now + EXPOSURE_RETENTION_MS)).toBe(0);
   });
 
-  it("cannot penalise material, mandatory, private or fallback content", () => {
+  it("cannot penalise material, mandatory or fallback content", () => {
     let bai = fact("BAI");
     const record = feedbackFor(bai, "fact", "activityCenter", now);
-    let context: PersonalizationContext = personalizationContext({ surface: "activityCenter", now, exposure: exposureSnapshot({ feedback: [record] }) });
+    const context: PersonalizationContext = personalizationContext({ surface: "activityCenter", now, exposure: exposureSnapshot({ feedback: [record] }) });
     const feedback = (candidate: PersonalizationCandidate, configuration = STANDARD_CONFIGURATION) =>
       evaluatePersonalization([candidate], context, 1, configuration).selected[0]?.score?.feedback;
     expect(feedback(bai)).toBe(-12);
-    context = { ...context, hidesPersonalValues: true };
-    expect(feedback(bai)).toBe(0);
-    context = { ...context, hidesPersonalValues: false };
     expect(feedback(bai, SIGNIFICANCE_ONLY_CONFIGURATION)).toBe(0);
     bai = { ...bai, isMandatory: true };
     expect(feedback(bai)).toBe(0);
