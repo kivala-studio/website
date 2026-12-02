@@ -1,6 +1,6 @@
 /*
  * The editorial Markdown subset (iOS `NewsMarkdown`): headings, paragraphs, quotes, bullets,
- * numbered items and rules as blocks; bold, italic and links inline. Nothing else is interpreted,
+ * numbered items, rules and GFM pipe tables as blocks; bold, italic and links inline. Nothing else is interpreted,
  * HTML included, and only http(s) links with a host and no credentials are ever rendered as links.
  */
 
@@ -10,8 +10,20 @@ export type MarkdownBlockKind =
   | { readonly type: "quote" }
   | { readonly type: "bullet" }
   | { readonly type: "numbered"; readonly number: number }
-  | { readonly type: "rule" };
+  | { readonly type: "rule" }
+  | { readonly type: "table"; readonly table: MarkdownTable };
 
+/** `automatic` is a delimiter cell without colons; `columnAlignments` resolves it. */
+export type TableAlignment = "automatic" | "leading" | "center" | "trailing";
+
+export type MarkdownTable = {
+  readonly header: readonly string[];
+  readonly alignments: readonly TableAlignment[];
+  /** Each row holds exactly `header.length` cells. */
+  readonly rows: readonly (readonly string[])[];
+};
+
+/** For a table, `text` is every non-empty cell in reading order, so plain-text projections stay readable. */
 export type MarkdownBlock = { readonly id: number; readonly kind: MarkdownBlockKind; readonly text: string };
 
 const NEWLINES = /\r\n|[\n\r\u000b\u000c\u0085\u2028\u2029]/;
@@ -26,8 +38,10 @@ export function markdownBlocks(markdown: string): MarkdownBlock[] {
     append({ type: "paragraph" }, paragraph.join(" "));
     paragraph = [];
   };
-  for (const raw of markdown.split(NEWLINES)) {
-    const line = raw.replace(/^[ \t]+|[ \t]+$/g, "");
+  const lines = markdown.split(NEWLINES).map((raw) => raw.replace(/^[ \t]+|[ \t]+$/g, ""));
+  for (let index = 0; index < lines.length; ) {
+    const line = lines[index];
+    index += 1;
     if (line === "") {
       flush();
       continue;
@@ -59,10 +73,80 @@ export function markdownBlocks(markdown: string): MarkdownBlock[] {
       append({ type: "numbered", number: Number.parseInt(numbered[1], 10) || 1 }, line.slice(numbered[0].length));
       continue;
     }
+    const alignments = line.includes("|") && index < lines.length ? delimiterAlignments(lines[index]) : undefined;
+    const header = alignments ? cells(line) : [];
+    if (alignments && header.length === alignments.length) {
+      flush();
+      index += 1;
+      const rows: string[][] = [];
+      while (index < lines.length && lines[index].includes("|")) {
+        const row = cells(lines[index]).slice(0, header.length);
+        rows.push([...row, ...Array<string>(header.length - row.length).fill("")]);
+        index += 1;
+      }
+      const text = [...header, ...rows.flat()].filter((cell) => cell !== "").join(" ");
+      append({ type: "table", table: { header, alignments, rows } }, text);
+      continue;
+    }
     paragraph.push(line);
   }
   flush();
   return result;
+}
+
+/** Splits a pipe row into trimmed cells; outer pipes are optional and `\|` is a literal pipe. */
+function cells(line: string): string[] {
+  let body = line;
+  if (body.startsWith("|")) body = body.slice(1);
+  if (body.endsWith("|") && !body.endsWith("\\|")) body = body.slice(0, -1);
+  const result: string[] = [];
+  let cell = "";
+  for (let index = 0; index < body.length; index += 1) {
+    const char = body[index];
+    if (char === "\\") {
+      // An escaped pipe is a literal pipe; any other escape is left for the inline parser.
+      const next = body[index + 1] ?? "";
+      cell += next === "|" ? next : char + next;
+      index += 1;
+    } else if (char === "|") {
+      result.push(cell.trim());
+      cell = "";
+    } else cell += char;
+  }
+  result.push(cell.trim());
+  return result;
+}
+
+/** Column alignments when the line is a delimiter row such as `|---|:--:|`; undefined otherwise. */
+function delimiterAlignments(line: string): TableAlignment[] | undefined {
+  if (!line.includes("|")) return undefined;
+  const result: TableAlignment[] = [];
+  for (const cell of cells(line)) {
+    if (!/^:?-+:?$/.test(cell)) return undefined;
+    const leading = cell.startsWith(":");
+    const trailing = cell.endsWith(":");
+    result.push(leading && trailing ? "center" : leading ? "leading" : trailing ? "trailing" : "automatic");
+  }
+  return result;
+}
+
+/** A value cell holds a figure somewhere: `+5%`, `~180 milhões USD`, `mais de 1,25 mil milhões USD`. */
+const FIGURE = /\d/;
+/** A dash standing in for a missing value; it votes for neither alignment. */
+const PLACEHOLDER = /^[—–-]$/;
+
+/**
+ * Resolved alignment per column. Explicit colons win; otherwise the first column (labels) leads and any other column
+ * trails when most of its filled cells hold a figure, so prose columns such as a list of banks still read left to right.
+ */
+export function columnAlignments(table: MarkdownTable): ("leading" | "center" | "trailing")[] {
+  return table.alignments.map((alignment, column) => {
+    if (alignment !== "automatic") return alignment;
+    if (column === 0) return "leading";
+    const filled = table.rows.map((row) => plainText(row[column]).trim()).filter((cell) => cell !== "" && !PLACEHOLDER.test(cell));
+    const figures = filled.filter((cell) => FIGURE.test(cell)).length;
+    return filled.length > 0 && figures * 2 >= filled.length ? "trailing" : "leading";
+  });
 }
 
 /** `http`/`https` with a host and no user or password; everything else (javascript:, data:, file:, protocol-relative) is refused. */

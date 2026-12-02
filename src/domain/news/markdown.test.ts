@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { decodeNewsArticle } from "./article";
-import { inlineRuns, markdownBlocks, safeURL } from "./markdown";
+import { columnAlignments, inlineRuns, markdownBlocks, safeURL } from "./markdown";
 
 // Ports NewsMarkdownTests.swift case for case.
 describe("news markdown", () => {
@@ -16,6 +16,47 @@ describe("news markdown", () => {
       { type: "rule" },
     ]);
     expect(blocks[1].text).toBe("Paragraph **bold**. Next line.");
+  });
+
+  it("pipe tables", () => {
+    const blocks = markdownBlocks(
+      "Antes da tabela.\n| Empresa | Lucro | Variação |\n| :--- | :-: | --- |\n| **BFA** | 182,3 mil milhões Kz | +5% | extra |\nENSA \\| Seguros | 5,6 mil milhões Kz\nDepois.",
+    );
+    expect(blocks.map((block) => block.kind)).toEqual([
+      { type: "paragraph" },
+      {
+        type: "table",
+        table: {
+          header: ["Empresa", "Lucro", "Variação"],
+          alignments: ["leading", "center", "automatic"],
+          rows: [
+            ["**BFA**", "182,3 mil milhões Kz", "+5%"],
+            ["ENSA | Seguros", "5,6 mil milhões Kz", ""],
+          ],
+        },
+      },
+      { type: "paragraph" },
+    ]);
+  });
+
+  it("lone pipe line stays a paragraph", () => {
+    const blocks = markdownBlocks("Taxa | Antes\nSubiu para 15%.");
+    expect(blocks.map((block) => block.kind)).toEqual([{ type: "paragraph" }]);
+    expect(blocks[0].text).toBe("Taxa | Antes Subiu para 15%.");
+  });
+
+  // Published articles: angola-180-milhoes-usd-10-por-cento-de-beers (empty header cell) and
+  // bna-reserva-capital-bancos-sistemicos-2027 (a prose column beside figures).
+  it("published tables: labels lead, figures trail, prose leads", () => {
+    const [empty] = markdownBlocks("|  | Valor |\n| --- | --- |\n| Diferença | ~62 milhões USD |");
+    const [reserve] = markdownBlocks(
+      "| Escalão | Taxa | Bancos |\n| --- | --- | --- |\n| Cluster 3 | 2,00% | Banco Angolano de Investimentos (BAI), Banco de Fomento Angola (BFA) |\n| Cluster 2 | 1,50% | Banco BIC, Standard Bank de Angola |",
+    );
+    if (empty.kind.type !== "table" || reserve.kind.type !== "table") throw new Error("not a table");
+    expect(empty.kind.table.header).toEqual(["", "Valor"]);
+    expect(empty.text).toBe("Valor Diferença ~62 milhões USD");
+    expect(columnAlignments(empty.kind.table)).toEqual(["leading", "trailing"]);
+    expect(columnAlignments(reserve.kind.table)).toEqual(["leading", "trailing", "leading"]);
   });
 
   it("unsafe links are never interactive", () => {
